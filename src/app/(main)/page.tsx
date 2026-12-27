@@ -121,22 +121,36 @@ export default async function Page() {
                 </Avatar></div>
               </div>
               <BlurFade delay={BLUR_FADE_DELAY}>
-                <div className="text-sm md:text-lg text-muted-foreground font-medium max-w-[650px] leading-relaxed text-center md:text-left">
-                  {DATA.description.split(" | ").map((text, i, arr) => (
-                    <React.Fragment key={text}>
-                      <span className="text-foreground/80">{text.trim()}</span>
-                      {i < arr.length - 1 && (
-                        <span className="text-primary/40 select-none font-light mx-3">|</span>
+                {(() => {
+                  const parts = DATA.description.split("|").map((t) => t.trim()).filter(Boolean);
+                  const pills = parts.length > 1 ? parts.slice(0, -1) : [];
+                  const line = parts[parts.length - 1];
+                  return (
+                    <div className="flex max-w-[650px] flex-col items-center gap-4 pt-1 md:items-start">
+                      {pills.length > 0 && (
+                        <div className="flex flex-wrap justify-center gap-2 md:justify-start">
+                          {pills.map((t) => (
+                            <span
+                              key={t}
+                              className="inline-flex items-center rounded-full border border-primary/20 bg-background/80 px-4 py-1.5 text-xs font-semibold text-foreground shadow-sm sm:text-sm"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       )}
-                    </React.Fragment>
-                  ))}
-                </div>
+                      <p className="text-balance text-center text-sm font-medium leading-relaxed text-muted-foreground md:text-left md:text-lg">
+                        {line}
+                      </p>
+                    </div>
+                  );
+                })()}
               </BlurFade>
               <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-4 pb-8 w-full md:w-auto">
                 <ContactForm
                   trigger={
                     <ShimmerButton
-                      className="w-full md:w-auto px-8 h-12 text-sm lg:text-base font-medium"
+                      className="w-full md:w-auto md:min-w-[12.5rem] px-8 h-12 text-sm lg:text-base font-medium"
                       shimmerSize="0.05em"
                       background="hsl(var(--foreground))"
                       shimmerColor="hsl(var(--background))"
@@ -150,7 +164,7 @@ export default async function Page() {
 
                 <Link href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                   <ShimmerButton
-                    className="w-full md:w-auto px-8 h-12 text-sm lg:text-base font-medium"
+                    className="w-full md:w-auto md:min-w-[12.5rem] px-8 h-12 text-sm lg:text-base font-medium"
                     shimmerSize="0.05em"
                     background="hsl(var(--foreground))"
                     shimmerColor="hsl(var(--background))"
@@ -186,7 +200,7 @@ export default async function Page() {
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <div className="prose max-w-full text-pretty font-sans text-base sm:text-lg text-muted-foreground dark:prose-invert text-justify hyphens-auto pr-2 sm:pr-10 lg:pr-20">
-              <div className="not-prose flex flex-wrap items-center gap-x-1.5 mb-4 text-lg text-muted-foreground">
+              <div className="not-prose flex flex-wrap items-center gap-x-1.5 mb-4 text-lg text-muted-foreground text-left hyphens-none">
                 <span className="leading-tight">I am a</span>
                 <WordRotate
                   className="font-bold text-foreground m-0 p-0 leading-tight"
