@@ -517,6 +517,56 @@ export default async function Page() {
         </section>
       )}
 
+      {DATA.appreciations.length > 0 && (
+        <section id="appreciation" className="px-5 sm:px-8 md:px-12">
+          <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
+            <BlurFade delay={BLUR_FADE_DELAY * 8.6}>
+              <div className="space-y-2">
+                <div className="flex items-center w-full mb-8">
+                  <div className="inline-flex items-center justify-center rounded-full bg-background border-2 border-primary/20 shadow-sm px-6 py-2 transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
+                    <span className="text-lg font-bold text-foreground">Appreciation</span>
+                  </div>
+                  <div className="ml-4 h-[2px] flex-1 bg-primary/20" />
+                  <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
+                </div>
+                <h2 className="text-3xl font-bold mb-4">Recognition at work</h2>
+                <p className="text-muted-foreground">
+                  Appreciation received from leadership and colleagues.
+                </p>
+              </div>
+            </BlurFade>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2">
+              {DATA.appreciations.map((a, id) => (
+                <BlurFade key={a.authorName + a.date} delay={BLUR_FADE_DELAY * 8.8 + id * 0.05}>
+                  <div className="group relative p-6 border rounded-xl bg-card/50 backdrop-blur-sm hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+                        {a.badge}
+                      </span>
+                      <time className="text-xs text-muted-foreground">{a.date}</time>
+                    </div>
+                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
+                      {a.message}
+                    </p>
+                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
+                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
+                        {a.authorName.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-foreground truncate">{a.authorName}</p>
+                        {a.authorTitle && (
+                          <p className="text-xs text-muted-foreground truncate">{a.authorTitle}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </BlurFade>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
         <section id="recommendations" className="px-5 sm:px-8 md:px-12">
           <div className="mx-auto w-full max-w-7xl">
             <BlurFade delay={BLUR_FADE_DELAY * 9}>

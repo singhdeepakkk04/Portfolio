@@ -32,7 +32,8 @@ const QUERY = `*[_id == "portfolio"][0]{
   education[]{ school, degree, href, start, end, ${img("logo", "logoUrl")} },
   projects[]{ title, href, dates, description, technologies, ctaLabel, "image": coalesce(image.asset->url, imageUrl) },
   hackathons[]{ title, dates, location, description, linkTitle, linkHref, ${img("logo", "logoUrl")} },
-  certifications[]{ title, issuer, date, href, ${img("logo", "logoUrl")} }
+  certifications[]{ title, issuer, date, href, ${img("logo", "logoUrl")} },
+  appreciations[]{ badge, date, message, authorName, authorTitle }
 }`;
 
 const nz = <T,>(v: T | null | undefined) => (v === null || v === undefined ? undefined : v);
@@ -111,5 +112,6 @@ export async function getPortfolioData(): Promise<ResumeData> {
       DATA.hackathons
     ),
     certifications: list(r.certifications?.map(clean), DATA.certifications),
+    appreciations: list(r.appreciations?.map(clean), DATA.appreciations),
   };
 }

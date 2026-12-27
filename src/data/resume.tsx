@@ -105,6 +105,13 @@ export interface ResumeData {
     logoUrl?: string;
     href?: string;
   }[];
+  appreciations: {
+    badge: string;
+    date: string;
+    message: string;
+    authorName: string;
+    authorTitle?: string;
+  }[];
 }
 
 export const DATA: ResumeData = {
@@ -446,5 +453,23 @@ export const DATA: ResumeData = {
       logoUrl: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/twilio.svg",
       href: "https://verify.skilljar.com/c/57oihp277pvw",
     }
+  ],
+  appreciations: [
+    {
+      badge: "Great Job",
+      date: "Nov 25, 2026",
+      authorName: "Subhash Gurjar",
+      authorTitle: "COO",
+      message:
+        "I am excited to acknowledge Deepak Singh for his exceptional contributions to our team. His dedication, creativity, and steadfast commitment to excellence have propelled our projects and inspired those around him. Deepak truly represents our company values and serves as a fantastic role model for everyone. Thank you, Deepak, for your hard work and for making a positive difference every day! Keep up the great work!",
+    },
+    {
+      badge: "Thank You",
+      date: "Dec 23, 2026",
+      authorName: "Mayank Agarwal",
+      authorTitle: "Colleague",
+      message:
+        "From being colleagues to becoming a good friend, you've been someone I can always count on. Whether it's tackling technical challenges or finding solutions, your knowledge, insights, and willingness to help always make a difference. A great personality, a genuinely kind heart, and a man full of knowledge. Keep inspiring and being the amazing person you are!",
+    },
   ],
 };
