@@ -102,7 +102,7 @@ export const ResumeCard = ({
                 duration: 0.7,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-2 text-xs sm:text-sm text-justify hyphens-auto"
+              className="mt-2 text-xs sm:text-sm text-justify hyphens-auto pr-1 sm:pr-8"
             >
               {Array.isArray(description) ? (
                 <ul className="list-disc list-outside ml-4 mt-2">
@@ -115,7 +115,7 @@ export const ResumeCard = ({
                   ))}
                 </ul>
               ) : (
-                <div className="mt-2 text-xs sm:text-sm text-justify hyphens-auto">
+                <div className="mt-2 text-xs sm:text-sm text-justify hyphens-auto pr-1 sm:pr-8">
                   <Markdown components={{ p: ({ children }) => <>{children}</> }}>
                     {description as string}
                   </Markdown>

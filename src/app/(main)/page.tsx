@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { DATA as FALLBACK_DATA } from "@/data/resume";
 import { getPortfolioData } from "@/lib/sanity";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import React from "react";
 import Markdown from "react-markdown";
 import WordRotate from "@/components/magicui/word-rotate";
@@ -184,7 +185,7 @@ export default async function Page() {
             </div>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans text-base sm:text-lg text-muted-foreground dark:prose-invert text-justify hyphens-auto">
+            <div className="prose max-w-full text-pretty font-sans text-base sm:text-lg text-muted-foreground dark:prose-invert text-justify hyphens-auto pr-2 sm:pr-10 lg:pr-20">
               <div className="not-prose flex flex-wrap items-center gap-x-1.5 mb-4 text-lg text-muted-foreground">
                 <span className="leading-tight">I am a</span>
                 <WordRotate
@@ -219,7 +220,7 @@ export default async function Page() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
                   <div>
                     <h2 className="text-3xl font-bold">What people say</h2>
-                    <p className="text-muted-foreground text-justify hyphens-auto">Kind words from the leaders and colleagues I&apos;ve worked with.</p>
+                    <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">Kind words from the leaders and colleagues I&apos;ve worked with.</p>
                   </div>
                   <Link href="/recommend">
                     <button className="px-4 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
@@ -330,7 +331,7 @@ export default async function Page() {
                   <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
                 </div>
                 <h2 className="text-3xl font-bold mb-4">What I&apos;m Building</h2>
-                <p className="text-muted-foreground text-justify hyphens-auto">
+                <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                   Startups and AI products I am building from the ground up.
                 </p>
               </div>
@@ -368,7 +369,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Professional Experience</h2>
-              <p className="text-muted-foreground text-justify hyphens-auto">
+              <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                 I&apos;ve had the privilege of working with some amazing companies and teams.
               </p>
             </div>
@@ -405,7 +406,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Featured Projects</h2>
-              <p className="text-muted-foreground text-justify hyphens-auto">
+              <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                 I&apos;ve worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
               </p>
             </div>
@@ -459,7 +460,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">My academic journey</h2>
-              <p className="text-muted-foreground text-justify hyphens-auto">
+              <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                 A strong foundation in engineering and management that drives my problem-solving approach.
               </p>
             </div>
@@ -494,7 +495,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">My technical arsenal</h2>
-              <p className="text-muted-foreground text-justify hyphens-auto">
+              <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                 I constantly learn and adapt to new technologies to build better products.
               </p>
             </div>
@@ -515,13 +516,20 @@ export default async function Page() {
                       return (
                         <span
                           key={skill}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2.5 py-1 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
+                          className="group/chip inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2.5 py-1 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
                         >
                           {iconUrl && (
                             <img
                               src={iconUrl}
                               alt={skill}
-                              className="size-4 object-contain dark:invert"
+                              className={cn(
+                                "size-4 object-contain transition-[filter]",
+                                // Single-colour (black) icons must flip with the chip: white on the
+                                // black hover chip in light mode, black on the light hover chip in
+                                // dark mode. Full-colour icons are left untouched.
+                                iconUrl.includes("simple-icons") &&
+                                  "group-hover/chip:invert dark:invert dark:group-hover/chip:invert-0"
+                              )}
                               loading="lazy"
                             />
                           )}
@@ -548,7 +556,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Leadership & Extracurriculars</h2>
-              <p className="text-muted-foreground text-justify hyphens-auto">
+              <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                 Positions of responsibility where I learned to lead and serve.
               </p>
             </div>
@@ -585,7 +593,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Strategic Thinking</h2>
-              <p className="text-muted-foreground text-justify hyphens-auto">
+              <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                 I actively participate in national-level case competitions to sharpen my strategic thinking and problem-solving skills. Competing against top B-schools allows me to apply business acumen to real-world challenges.
               </p>
             </div>
@@ -624,7 +632,7 @@ export default async function Page() {
                   <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
                 </div>
                 <h2 className="text-3xl font-bold mb-4">Continuous Learning</h2>
-                <p className="text-muted-foreground text-justify hyphens-auto">
+                <p className="text-muted-foreground text-justify hyphens-auto pr-2 sm:pr-10">
                   Professional certifications and credentials.
                 </p>
               </div>
