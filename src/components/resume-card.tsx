@@ -48,7 +48,7 @@ export const ResumeCard = ({
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Card className="flex border-none bg-card/50 backdrop-blur-sm shadow-none hover:bg-card/80 transition-all duration-300 hover:shadow-lg p-4">
+      <Card className="flex border-none bg-card/50 shadow-none hover:bg-card/80 transition-all duration-300 hover:shadow-lg p-4">
         <div className="flex-none">
           <Avatar className="border size-12 m-auto bg-muted-background dark:bg-foreground">
             <AvatarImage

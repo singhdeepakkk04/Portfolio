@@ -480,7 +480,7 @@ export default async function Page() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
               {DATA.certifications.map((cert, id) => {
                 const CertContent = (
-                  <div className="flex h-full items-center p-4 border rounded-xl hover:shadow-md transition-shadow bg-card/50 backdrop-blur-sm">
+                  <div className="flex h-full items-center p-4 border rounded-xl hover:shadow-md transition-shadow bg-card/50">
                     {cert.logoUrl && (
                       <div className="mr-4 flex-shrink-0">
                         <img src={cert.logoUrl} alt={cert.issuer} className={`size-10 object-contain rounded-md ${cert.logoUrl?.includes('simple-icons') ? 'dark:invert' : ''}`} />
@@ -538,7 +538,7 @@ export default async function Page() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2">
               {DATA.appreciations.map((a, id) => (
                 <BlurFade key={a.authorName + a.date} delay={BLUR_FADE_DELAY * 8.8 + id * 0.05}>
-                  <div className="group relative p-6 border rounded-xl bg-card/50 backdrop-blur-sm hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
+                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
                         {a.badge}
@@ -595,7 +595,7 @@ export default async function Page() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
               {recommendations?.map((rec, id) => (
                 <BlurFade key={rec.id} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <div className="group relative p-6 border rounded-xl bg-card/50 backdrop-blur-sm hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
+                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
                     <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors mb-2 shrink-0" fill="currentColor" />
                     <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
                       {rec.content}
