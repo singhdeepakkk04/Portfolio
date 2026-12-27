@@ -25,13 +25,21 @@ import minLight from "@shikijs/themes/min-light";
 import type { Highlighter } from "shiki";
 import { unified } from "unified";
 import { getServiceRoleClient } from "@/lib/supabase";
+import { rethrowIfNextControlFlow } from "@/lib/next-errors";
 
-// The full `shiki` package resolves languages/themes through its bundled
-// lookup tables, which pull in all ~200 grammars (~8MB) into the Workers
-// bundle regardless of which ones are used. Importing only the specific
-// grammars this blog actually uses keeps the bundle under Cloudflare's
-// size limit. Any code fence language outside this list silently renders
-// unhighlighted instead of crashing (rehype-pretty-code catches the error).
+// Two separate constraints force this hand-rolled highlighter:
+//
+// 1. Bundle size. The full `shiki` package resolves languages and themes
+//    through bundled lookup tables that drag all ~200 grammars (~8MB) into the
+//    Worker regardless of what is actually used, blowing past Cloudflare's
+//    3 MiB limit. Importing only the grammars this blog uses keeps it small.
+//
+// 2. No WASM. Shiki's default oniguruma regex engine compiles WASM from raw
+//    bytes at runtime, which the Workers runtime forbids. The JavaScript regex
+//    engine has no WASM dependency and works there.
+//
+// A code fence in a language outside this list renders unhighlighted rather
+// than throwing -- rehype-pretty-code swallows the unknown-language error.
 const highlighterPromise = createHighlighterCore({
   themes: [minLight, minDark],
   langs: [
@@ -88,9 +96,9 @@ export async function markdownToHTML(markdown: string) {
         dark: "min-dark",
       },
       keepBackground: false,
-      // Cloudflare Workers disallows compiling WASM from raw bytes at runtime,
-      // which rules out shiki's default oniguruma engine. The JS regex engine
-      // has no WASM dependency, so it works in the Workers runtime.
+      // Patched rehype-pretty-code no longer imports shiki's own
+      // `getHighlighter`, so the highlighter must be supplied here. See
+      // patches/rehype-pretty-code+0.13.2.patch.
       getHighlighter: () => highlighterPromise as unknown as Promise<Highlighter>,
     })
     .use(rehypeStringify)
@@ -99,9 +107,13 @@ export async function markdownToHTML(markdown: string) {
   return p.toString();
 }
 
-async function buildPost(row: PostRow) {
-  const content = await markdownToHTML(row.content);
-
+// Cheap: field mapping and a word count, no markdown parsing.
+//
+// This is deliberately split from `buildPost` because rendering markdown is by
+// far the most expensive thing this app does per request. Anything that only
+// needs to describe a post -- listings, sitemaps, static params -- must stop
+// here and never touch `markdownToHTML`.
+function buildPostMeta(row: PostRow) {
   // Calculate reading time
   const words = row.content.split(/\s+/).filter(Boolean).length;
   const readingTime = Math.max(1, Math.ceil(words / 200));
@@ -117,34 +129,73 @@ async function buildPost(row: PostRow) {
   };
 
   return {
-    source: content,
     metadata,
     slug: row.slug,
   };
 }
 
-export async function getPost(slug: string) {
-  const adminClient = getServiceRoleClient();
-  const { data, error } = await adminClient
-    .from("posts")
-    .select("*")
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (error || !data) return null;
-
-  return buildPost(data as PostRow);
+// Expensive: runs the full remark -> rehype -> Shiki pipeline over the whole
+// post body. Shiki uses the JavaScript regex engine here (Workers forbids
+// compiling WASM from raw bytes), which makes tokenisation costly enough that
+// doing it once per post per request will exhaust the Worker's CPU budget.
+// Only pay for it on a post someone is actually reading.
+async function buildPost(row: PostRow) {
+  return {
+    ...buildPostMeta(row),
+    source: await markdownToHTML(row.content),
+  };
 }
 
+export async function getPost(slug: string) {
+  const adminClient = getServiceRoleClient();
+  if (!adminClient) return null;
+
+  try {
+    const { data, error } = await adminClient
+      .from("posts")
+      .select("*")
+      .eq("slug", slug)
+      .maybeSingle();
+
+    if (error || !data) return null;
+
+    return buildPost(data as PostRow);
+  } catch (e) {
+    rethrowIfNextControlFlow(e);
+    console.error(`[blog] Unexpected error loading post "${slug}":`, e);
+    return null;
+  }
+}
+
+/**
+ * Every published post, as metadata only -- no rendered `source`.
+ *
+ * Listings, sitemaps and `generateStaticParams` all want to describe posts
+ * rather than display them, so none of them need the rendered HTML. Rendering
+ * it anyway meant one `/blog` request syntax-highlighted every post's entire
+ * body and threw the result away, which is O(number of posts) of the most
+ * expensive work available and tripped Cloudflare's per-request CPU limit
+ * (error 1102) with only two posts published.
+ *
+ * Use {@link getPost} when the rendered article body is actually needed.
+ */
 export async function getBlogPosts() {
   const adminClient = getServiceRoleClient();
-  const { data, error } = await adminClient
-    .from("posts")
-    .select("*")
-    .eq("status", "published")
-    .order("published_at", { ascending: false });
+  if (!adminClient) return [];
 
-  if (error || !data) return [];
+  try {
+    const { data, error } = await adminClient
+      .from("posts")
+      .select("*")
+      .eq("status", "published")
+      .order("published_at", { ascending: false });
 
-  return Promise.all((data as PostRow[]).map(buildPost));
+    if (error || !data) return [];
+
+    return (data as PostRow[]).map(buildPostMeta);
+  } catch (e) {
+    rethrowIfNextControlFlow(e);
+    console.error("[blog] Unexpected error loading posts:", e);
+    return [];
+  }
 }

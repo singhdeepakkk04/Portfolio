@@ -123,7 +123,7 @@ export const DATA: ResumeData = {
   description:
     "MBA Graduate, IIT Roorkee | Technologist turned Business Leader | Open to Product Management, Strategy Consulting & Technical Leadership roles",
   summary:
-    "With over **3 years of hands-on experience** spanning individual contributor and leadership roles, I operate at the intersection of business strategy and technology execution. I specialise in architecting robust **data engineering pipelines**, building **AI-enabled product analytics solutions**, and implementing enterprise **CDP tools** (like Twilio Segment) to deliver scalable **business intelligence platforms** that empower stakeholders to make data-driven decisions faster. From regulatory data warehousing to customer analytics dashboards serving millions of records, I've driven initiatives across complex, high-stakes domains. Whether it's decomposing an ambiguous business problem into clear, actionable work items for a sprint team, or architecting a scalable ETL pipeline on Azure and AWS — I bring the rare ability to **think like a strategist and execute like an engineer**.",
+    "I manage a portfolio of three to four product initiatives at a time. One has shipped, a custom **EMR platform** for eye-care hospitals is in UAT, two more are in build, and another begins shortly. On the EMR I am the sole PM: twenty-odd discovery sessions with ophthalmologists and clinical staff, translated into epics, features and user stories carrying the acceptance criteria and definition of done an engineering team could build against.\n\nAt **MAQ Software** I own the reporting roadmap for product and revenue metrics, set the measurement approach across those initiatives, and run the experimentation practice behind each product bet. Much of the role is translation: converting an ambiguous commercial question from Sales or Operations into a specification engineering can estimate, then holding scope and schedule once delivery is underway. One automation I drove returned **80+ analyst-hours a month** to a team that had been doing the work by hand.\n\nI work where the commercial question meets the data model, and I am equally at home on either side of it. When a Head of Sales asks for a number, the useful answer covers three things: whether that metric is the right proxy for the decision being made, whether the grain of the underlying tables supports the cut being requested, and what pipeline freshness and SLA mean for how far the figure should be trusted that morning. **Twilio Segment** and **Azure Data Engineer** certifications formalise part of that; three years owning production data platforms at **LTIMindtree** is where the rest of it came from. That is not a background I moved on from, it is half of how I make product decisions.\n\nI tend to spot a gap and then spend weekends closing it. Most recently: practising Business Analysts lose roughly half their document work to templates. I interviewed a group of them to confirm the pattern held, then built a **13-agent RAG system** that drafts those deliverables, fine-tuned on real BA artefacts. Product manager, architect and sole engineer on that one.",
   avatarUrl: "/mee.jpg",
   skillGroups: [
     {
@@ -165,6 +165,10 @@ export const DATA: ResumeData = {
 
         navbar: true,
       },
+      // Only real, personal profiles belong here. Every entry is published in
+      // the JSON-LD `sameAs` array in the root layout, which tells search
+      // engines "these accounts are the same person" -- so a placeholder or
+      // someone else's handle is actively harmful, not just untidy.
     },
   },
 
@@ -190,10 +194,12 @@ export const DATA: ResumeData = {
       start: "May 2026",
       end: "Aug 2026",
       description: [
-        "Built and maintained **automated dashboards and BI reports for key product and revenue metrics** in Power BI - translating complex business and product questions into structured, actionable recommendations for Product, Sales, and Operations stakeholders, reducing insight TAT by **~35%** and accelerating product decision cycles by **~2 weeks**.",
-        "Deployed an **AI-enabled product analytics automation platform** - scaling BI reporting output **5x without adding headcount**, compressing dashboard preparation from **4-6 hours to under 15 minutes** and saving **80+ analyst-hours** monthly.",
-        "Analysed **product usage, funnel performance, retention, and feature adoption** across 3+ concurrent product initiatives - conducting user segmentation and cohort analysis to identify growth opportunities and improving analytical delivery predictability by **~40%**.",
-        "Conducted **A/B testing and campaign impact measurement** across product experiments - validating analytical outputs against business requirements, lifting insight acceptance rate by **~30%** and cutting post-analysis rework TAT by **~2 weeks**.",
+        "Own the reporting roadmap for **key product and revenue metrics**, turning open-ended questions from Product, Sales and Operations into a prioritised backlog and a Power BI layer those teams make decisions on - cutting insight TAT by **~35%** and pulling product decision cycles forward by **~2 weeks**.",
+        "Drove delivery of an **AI-enabled product analytics automation platform** from problem statement to rollout - scaling reporting output **5x without adding headcount**, compressing dashboard preparation from **4-6 hours to under 15 minutes** and returning **80+ analyst-hours** a month to the team.",
+        "Set the measurement approach across **3+ concurrent product initiatives** - defining which usage, funnel, retention and adoption metrics each one is judged on, and the segmentation and cohort cuts beneath them, improving delivery predictability by **~40%**.",
+        "Run the experimentation practice for product bets - framing **A/B tests and campaign impact measurement**, and holding every output to the business question it was commissioned to answer, lifting insight acceptance by **~30%** and cutting post-analysis rework by **~2 weeks**.",
+        "Sole PM on a custom **EMR platform** for eye-care hospitals, one of several concurrent projects - ran **20+ discovery sessions** with ophthalmologists and clinical staff and translated the findings into epics, features and user stories with explicit acceptance criteria and definition of done.",
+        "Now steering that platform through build and **UAT**, with usage-analytics feedback loops designed in so clinical workflows can be tuned against adoption and training time once live.",
         "**Tools:** SQL, Power BI, Tableau, Python, Azure OpenAI, Azure DevOps, JIRA.",
       ],
     },
@@ -207,8 +213,10 @@ export const DATA: ResumeData = {
       start: "May 2025",
       end: "Jul 2025",
       description: [
-        "Built an end-to-end **product KPI analytics dashboard** in Power BI - conducting cohort analysis, user segmentation, and retention tracking with a star-schema data model, accelerating product evaluation cycles by **40%** across **50+ users**.",
-        "Applied advanced SQL to identify product funnel drop-off points and built an **AI-enabled automated data processing tool** - cutting analytical TAT by **70%** and reducing manual workflows to under **30 minutes per source**.",
+        "Owned an **employee contribution scoring system** end to end - defined the star schema, the dimension and fact grain and the DDL behind it, giving the organisation an objective measure of individual impact and cutting the performance evaluation cycle by **40%**.",
+        "Ran sprint delivery for a team of **4 developers** in Azure DevOps - decomposed epics into stories, set acceptance criteria, tracked velocity and cleared blockers, while a maintained dependency map cut integration issues by **60%**.",
+        "Defined and delivered a **product KPI dashboard** used by **50+ people** - chose the cohort, segmentation and retention cuts it would answer, modelled them on a star schema, and accelerated product evaluation cycles by **40%**.",
+        "Scoped and shipped an **AI-assisted metadata discovery framework** that auto-mapped source-to-target schemas and surfaced funnel drop-off points - cutting analytical TAT by **70%** and reducing manual workflows to under **30 minutes per source**.",
         "Built a **natural language product analytics interface using Azure OpenAI** - enabling Product and Business stakeholders to query revenue dashboards in plain English, eliminating **5+ analyst-hours weekly** and reducing ad-hoc data access TAT from **2-3 business days to under 10 minutes**.",
         "**Tools:** Python, SQL, Azure DevOps, Power BI, Figma, ADO MCP, Azure OpenAI.",
       ],
@@ -223,11 +231,13 @@ export const DATA: ResumeData = {
       start: "Jun 2021",
       end: "May 2024",
       description: [
-        "Wrote advanced SQL queries to analyse large-scale banking datasets and generate actionable insights for **15+ business stakeholders** - building automated ADF data pipelines on Azure (ADLS Gen2) that reduced data-to-insight lag and powering downstream BI dashboards and revenue metric reports.",
+        "Owned the ingestion and transformation backbone for banking and retail clients at **~100GB daily** - **ADF** pipelines landing REST API, SFTP and relational sources into **ADLS Gen2**, then **Medallion** (bronze to silver to gold) transformations in **PySpark** on **Databricks** with partitioning and schema evolution.",
+        "Became the analytics point of contact for **15+ business stakeholders** on large-scale banking datasets - translating their questions into SQL, reducing data-to-insight lag and powering the BI dashboards and revenue reports those teams ran on.",
         "Conducted **funnel analytics, cohort analysis, and user segmentation** on **500M+ monthly transaction records** using SQL and Python - identifying retention patterns, feature adoption signals, and growth opportunities to optimise product and campaign performance, with **99%+ pipeline SLA adherence**.",
+        "Modelled dimension and fact tables for **retail POS** data driving automated sales-incentive calculation, and integrated legacy on-premise systems through **Talend** - resolving production data incidents in Jira at a **99% resolution rate**.",
         "Automated **end-to-end BI reporting pipelines for revenue, conversion, and performance metrics** - eliminating manual Excel-based reporting, cutting TAT by **80%** and saving **45+ analyst-hours per reporting month**.",
-        "Demonstrated strong **SQL expertise on large-scale product datasets** - optimising complex analytical queries across high-volume tables, accelerating product dashboard refresh by **~40%** and reducing stakeholder wait time on critical BI and campaign performance reports.",
-        "Achieved **99%+ data accuracy** across analytics pipelines through automated data validation frameworks - cutting quality escalations by **~60%** and ensuring reliable product, revenue, and campaign metric reporting.",
+        "Held **99%+ data accuracy** across analytics pipelines with automated validation frameworks - cutting quality escalations by **~60%** and keeping product, revenue, and campaign reporting trustworthy.",
+        "**Tools:** Azure Data Factory, ADLS Gen2, PySpark, Databricks, Talend, SQL, Python, Power BI, Jira.",
       ],
     },
     {
@@ -240,11 +250,11 @@ export const DATA: ResumeData = {
       start: "Dec 2020",
       end: "May 2021",
       description: [
-        "Built advanced web-scraping tools using Python to efficiently develop the Universal Item Master system.",
-        "Shaped the overall data architecture and business flow, carefully selecting appropriate technologies.",
-        "Designed the database architecture from scratch, creating comprehensive tables and detailed ER diagrams.",
-        "Automated the data ingestion pipeline from client stores using an ELT framework for efficient processing.",
-        "Developed back-end code using Python for scripting, while securely maintaining data on MongoDB.",
+        "Defined the product scope directly with the **CEO and MD** - what to build, how, and why - before any of it existed.",
+        "Ran field surveys across retail shops to locate the gap the product was meant to close, then wrote the **PRD, BRD and approach documents** that turned that research into a build plan.",
+        "Modelled the **Universal Item Master** database from scratch - entities, ER relationships and cardinalities - and chose the technology stack it would run on.",
+        "Wrote the **Python** web scrapers that kept the catalogue current, and automated ingestion from client stores with an **ELT framework**, replacing the manual upload process the product had been running on.",
+        "Built the back end and managed storage on **MongoDB**.",
       ],
     },
     {
@@ -257,10 +267,10 @@ export const DATA: ResumeData = {
       start: "Mar 2020",
       end: "Jun 2020",
       description: [
-        "Integrated Citrix tools to streamline collaboration, increasing issue resolution speed by 50%.",
-        "Implemented a convolutional neural network model using TensorFlow 2.0 for colour recognition task.",
-        "Assisted in developing advanced algorithms for a Recommendation System as a Shadow ML Engineer.",
-        "Best intern recognized with a Letter of Appreciation for commendable work and assisting peers in learning.",
+        "Integrated **Citrix** collaboration tooling into the delivery workflow, increasing issue resolution speed by **50%**.",
+        "Implemented a **convolutional neural network** in TensorFlow 2.0 for a colour recognition task.",
+        "Contributed to the algorithms behind a **recommendation system** as a shadow ML engineer.",
+        "Recognised as **best intern** with a Letter of Appreciation, for the work and for bringing peers up to speed.",
       ],
     },
   ],
@@ -325,12 +335,12 @@ export const DATA: ResumeData = {
       video: "",
     },
     {
-      title: "Prasnah Kosa — Market Research Platform",
+      title: "Prasnah Kosa: Market Research Platform",
       href: "https://www.thesmalldatastore.com/prasnah",
       dates: "2021",
       active: true,
       description:
-        "Identified a gap for affordable, localized survey tools in India and built a full-stack survey intelligence platform from scratch. Featuring regional language support and demographic targeting, the product was successfully sold to an incumbent market research firm (TheSmallDataStore) — validating the end-to-end business case from market gap analysis to product delivery.",
+        "Identified a gap for affordable, localized survey tools in India and built a full-stack survey intelligence platform from scratch. Featuring regional language support and demographic targeting, the product was successfully sold to an incumbent market research firm (TheSmallDataStore), validating the end-to-end business case from market gap analysis to product delivery.",
       technologies: ["Python", "Django", "PostgreSQL", "Railway", "REST API"],
       links: [
         {
@@ -350,24 +360,24 @@ export const DATA: ResumeData = {
   ],
   hackathons: [
     {
-      title: "Consulting Knights",
-      dates: "2024",
-      location: "IIM Kashipur",
+      title: "V-Guard Big Idea",
+      dates: "Sep - Oct 2025",
+      location: "V-Guard",
       description:
-        "Secured 1st Runner-up in the National Case Study Competition organized by IIM Kashipur. Demonstrated strategic thinking and problem-solving skills in a high-pressure environment.",
+        "National Finalist in the V-Guard Big Idea contest. Presented innovative solutions to real-world business challenges.",
       image:
-        "/iim-kashipur.jpg",
+        "/vguard.jpg",
       links: [
         {
           title: "Contest Details",
           icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://unstop.com/competitions/consulting-knights-iim-kashipur-1325296",
+          href: "https://www.vguard.in/contest/index.php/index",
         },
       ],
     },
     {
       title: "Aventura",
-      dates: "2024",
+      dates: "Feb 2025",
       location: "IIM Lucknow",
       description:
         "Achieved 1st Runner Up in the National Business Plan Competition organized by Ecell, IIM Lucknow. Developed a comprehensive business strategy and financial model.",
@@ -382,8 +392,24 @@ export const DATA: ResumeData = {
       ],
     },
     {
+      title: "Consulting Knights",
+      dates: "Jan 2025",
+      location: "IIM Kashipur",
+      description:
+        "Secured 1st Runner-up in the National Case Study Competition organized by IIM Kashipur. Demonstrated strategic thinking and problem-solving skills in a high-pressure environment.",
+      image:
+        "/iim-kashipur.jpg",
+      links: [
+        {
+          title: "Contest Details",
+          icon: <Icons.globe className="h-4 w-4" />,
+          href: "https://unstop.com/competitions/consulting-knights-iim-kashipur-1325296",
+        },
+      ],
+    },
+    {
       title: "Trendsetter",
-      dates: "2024",
+      dates: "Oct 2024",
       location: "DS Group",
       description:
         "National Finalist in the prestigious Trendsetter competition organized by DS Group. Competed against top B-school teams across the country.",
@@ -394,22 +420,6 @@ export const DATA: ResumeData = {
           title: "Contest Details",
           icon: <Icons.globe className="h-4 w-4" />,
           href: "https://xathon.mettl.com/account/login/TrenDSetter04",
-        },
-      ],
-    },
-    {
-      title: "V-Guard Big Idea",
-      dates: "2024",
-      location: "V-Guard",
-      description:
-        "National Finalist in the V-Guard Big Idea contest. Presented innovative solutions to real-world business challenges.",
-      image:
-        "/vguard.jpg",
-      links: [
-        {
-          title: "Contest Details",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://www.vguard.in/contest/index.php/index",
         },
       ],
     },

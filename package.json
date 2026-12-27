@@ -1,5 +1,5 @@
 {
-  "name": "porfolio",
+  "name": "portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:secrets": "wrangler secret bulk .dev.vars",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
@@ -20,6 +23,8 @@
     "@radix-ui/react-slot": "^1.2.0",
     "@radix-ui/react-tooltip": "^1.2.3",
     "@sanity/client": "^8.18.0",
+    "@shikijs/langs": "^1.29.2",
+    "@shikijs/themes": "^1.29.2",
     "@supabase/supabase-js": "^2.110.8",
     "@types/mdx": "^2.0.13",
     "@types/qrcode": "^1.5.6",
@@ -28,7 +33,6 @@
     "framer-motion": "^11.18.2",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.395.0",
-    "monaco-editor": "^0.53.0",
     "motion": "^12.7.4",
     "next": "^16.5.3",
     "next-themes": "^0.4.6",
@@ -42,7 +46,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "sharp": "^0.35.3",
+    "sharp": "^0.34.5",
     "shiki": "^1.29.2",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
