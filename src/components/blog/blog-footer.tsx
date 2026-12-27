@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { DATA } from "@/data/resume";
-import { Github, Linkedin } from "lucide-react";
+import { Icons } from "@/components/icons";
 
 export function BlogFooter() {
     return (
@@ -27,12 +27,12 @@ export function BlogFooter() {
                 <div className="flex items-center gap-4 text-muted-foreground">
                     {DATA.contact.social.GitHub && (
                         <Link href={DATA.contact.social.GitHub.url} target="_blank" className="hover:text-foreground transition-colors">
-                            <Github className="size-4" />
+                            <Icons.github className="size-4" />
                         </Link>
                     )}
                     {DATA.contact.social.LinkedIn && (
                         <Link href={DATA.contact.social.LinkedIn.url} target="_blank" className="hover:text-foreground transition-colors">
-                            <Linkedin className="size-4" />
+                            <Icons.linkedin className="size-4" />
                         </Link>
                     )}
                     <Link href="https://www.reddit.com/" target="_blank" className="hover:text-foreground transition-colors">

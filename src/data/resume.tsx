@@ -111,6 +111,7 @@ export interface ResumeData {
     message: string;
     authorName: string;
     authorTitle?: string;
+    linkedinUrl?: string;
   }[];
 }
 
@@ -470,6 +471,7 @@ export const DATA: ResumeData = {
       date: "Nov 25, 2026",
       authorName: "Subhash Gurjar",
       authorTitle: "COO",
+      linkedinUrl: "https://www.linkedin.com/in/subhash-gurjar-38506920/",
       message:
         "I am excited to acknowledge Deepak Singh for his exceptional contributions to our team. His dedication, creativity, and steadfast commitment to excellence have propelled our projects and inspired those around him. Deepak truly represents our company values and serves as a fantastic role model for everyone. Thank you, Deepak, for your hard work and for making a positive difference every day! Keep up the great work!",
     },
@@ -478,6 +480,7 @@ export const DATA: ResumeData = {
       date: "Dec 23, 2026",
       authorName: "Mayank Agarwal",
       authorTitle: "Colleague",
+      linkedinUrl: "https://www.linkedin.com/in/mayank-agarwal-941273181/",
       message:
         "From being colleagues to becoming a good friend, you've been someone I can always count on. Whether it's tackling technical challenges or finding solutions, your knowledge, insights, and willingness to help always make a difference. A great personality, a genuinely kind heart, and a man full of knowledge. Keep inspiring and being the amazing person you are!",
     },

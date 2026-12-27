@@ -4,7 +4,8 @@ import { BlogPosts } from "@/components/blog/blog-posts";
 import Link from "next/link";
 import { formatDate } from "@/lib/utils";
 import { DATA } from "@/data/resume";
-import { Github, Linkedin, Clock, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
+import { Icons } from "@/components/icons";
 import { NewsletterForm } from "@/components/blog/newsletter-form";
 
 export const metadata = {
@@ -56,12 +57,12 @@ export default async function BlogPage() {
               <span className="text-xs font-semibold uppercase tracking-wider hidden sm:block">Follow on</span>
               {DATA.contact.social.GitHub && (
                 <Link href={DATA.contact.social.GitHub.url} target="_blank" className="hover:text-slate-900 dark:hover:text-white transition-colors bg-slate-100 dark:bg-slate-900 p-2.5 rounded-full border border-slate-200 dark:border-slate-800">
-                  <Github className="size-4" />
+                  <Icons.github className="size-4" />
                 </Link>
               )}
               {DATA.contact.social.LinkedIn && (
                 <Link href={DATA.contact.social.LinkedIn.url} target="_blank" className="hover:text-slate-900 dark:hover:text-white transition-colors bg-slate-100 dark:bg-slate-900 p-2.5 rounded-full border border-slate-200 dark:border-slate-800">
-                  <Linkedin className="size-4" />
+                  <Icons.linkedin className="size-4" />
                 </Link>
               )}
               <Link href="https://www.reddit.com/" target="_blank" className="hover:text-slate-900 dark:hover:text-white transition-colors bg-slate-100 dark:bg-slate-900 p-2.5 rounded-full border border-slate-200 dark:border-slate-800">
