@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -19,13 +18,13 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    // Hysteresis: expand past 80px, collapse below 20px, so it never flickers
+    // around a single threshold.
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      const y = window.scrollY;
+      setIsScrolled((prev) => (prev ? y > 20 : y > 80));
     };
+    handleScroll();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -48,24 +47,18 @@ export default function Navbar() {
                   rel={item.openInNewTab || item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-12",
-                    isScrolled && "sm:w-auto sm:px-3"
+                    "h-12 w-auto min-w-12 px-3.5 transition-transform duration-200 hover:scale-110"
                   )}
                 >
                   <item.icon className="size-4" />
-                  <AnimatePresence>
-                    {isScrolled && (
-                      <motion.span
-                        initial={{ opacity: 0, width: 0 }}
-                        animate={{ opacity: 1, width: "auto" }}
-                        exit={{ opacity: 0, width: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="ml-2 overflow-hidden whitespace-nowrap hidden sm:inline"
-                      >
-                        {item.label}
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
+                  <span
+ className={cn(
+ "hidden overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-300 ease-out sm:inline-block",
+ isScrolled ? "ml-2 max-w-24 opacity-100" : "ml-0 max-w-0 opacity-0"
+ )}
+ >
+ {item.label}
+ </span>
                 </Link>
               </TooltipTrigger>
               <TooltipContent>
@@ -87,24 +80,18 @@ export default function Navbar() {
                     rel="noopener noreferrer"
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
-                      "size-12",
-                      isScrolled && "sm:w-auto sm:px-3"
+                      "h-12 w-auto min-w-12 px-3.5 transition-transform duration-200 hover:scale-110"
                     )}
                   >
                     <social.icon className="size-4 shrink-0" />
-                    <AnimatePresence>
-                      {isScrolled && (
-                        <motion.span
-                          initial={{ opacity: 0, width: 0 }}
-                          animate={{ opacity: 1, width: "auto" }}
-                          exit={{ opacity: 0, width: 0 }}
-                          transition={{ duration: 0.3, ease: "easeInOut" }}
-                          className="ml-2 overflow-hidden whitespace-nowrap hidden sm:inline"
-                        >
-                          {name}
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
+                    <span
+ className={cn(
+ "hidden overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-300 ease-out sm:inline-block",
+ isScrolled ? "ml-2 max-w-24 opacity-100" : "ml-0 max-w-0 opacity-0"
+ )}
+ >
+ {name}
+ </span>
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>
