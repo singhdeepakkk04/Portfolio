@@ -12,7 +12,8 @@ export default function RetroGrid({ className }: { className?: string }) {
             <div className="absolute inset-0 [transform:rotateX(35deg)]">
                 <div
                     className={cn(
-                        "[background-repeat:repeat] [background-size:60px_60px] [height:200vh] [inset:0%_0px] [margin-left:-100vw] [transform-origin:100%_0_0] [width:300vw]",
+                        "animate-grid [will-change:transform] [backface-visibility:hidden]",
+                        "[background-repeat:repeat] [background-size:60px_60px] [height:200vh] [inset:0%_0px] [margin-left:-100vw] [transform-origin:100%_0_0] [width:300vw] will-change-transform motion-reduce:animate-none",
 
                         // Light Styles
                         "[background-image:linear-gradient(to_right,rgba(0,0,0,0.15)_1px,transparent_0),linear-gradient(to_bottom,rgba(0,0,0,0.15)_1px,transparent_0)]",
