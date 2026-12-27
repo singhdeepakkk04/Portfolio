@@ -40,7 +40,7 @@ export function HackathonCard({
           <p className="text-sm text-muted-foreground">{location}</p>
         )}
         {description && (
-          <span className="prose dark:prose-invert text-sm text-muted-foreground">
+          <span className="prose dark:prose-invert block text-sm text-muted-foreground text-justify hyphens-auto">
             {description}
           </span>
         )}

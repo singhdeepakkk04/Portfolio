@@ -31,8 +31,9 @@ export default function Navbar() {
   }, []);
 
   return (
+    <>
+    <div className="pointer-events-auto fixed top-0 inset-x-0 z-30 h-[4.75rem] sm:h-[5.5rem] w-full border-b border-border/60 bg-background shadow-[0_1px_8px_rgba(0,0,0,0.04)]" />
     <div className="pointer-events-none fixed inset-x-0 top-0 z-30 mx-auto mt-3 sm:mt-4 flex origin-top h-full max-h-14 px-2 [will-change:transform] [transform:translateZ(0)]">
-      <div className="fixed top-0 inset-x-0 h-20 w-full bg-gradient-to-b from-background via-background/80 to-transparent"></div>
       <Dock
         className="z-50 pointer-events-auto relative mx-auto flex min-h-full h-full items-center px-1 bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] [contain:layout_paint] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset]"
         showLabel={isScrolled}
@@ -113,5 +114,6 @@ export default function Navbar() {
         </DockIcon>
       </Dock>
     </div>
+    </>
   );
 }

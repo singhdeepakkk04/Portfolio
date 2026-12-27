@@ -184,7 +184,7 @@ export default async function Page() {
             </div>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans text-base sm:text-lg text-muted-foreground dark:prose-invert text-left sm:text-justify">
+            <div className="prose max-w-full text-pretty font-sans text-base sm:text-lg text-muted-foreground dark:prose-invert text-justify hyphens-auto">
               <div className="not-prose flex flex-wrap items-center gap-x-1.5 mb-4 text-lg text-muted-foreground">
                 <span className="leading-tight">I am a</span>
                 <WordRotate
@@ -209,7 +209,7 @@ export default async function Page() {
           <div className="mx-auto w-full max-w-7xl">
             <BlurFade delay={BLUR_FADE_DELAY * 9}>
               <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 mb-6">
                   <div className="inline-flex items-center justify-center rounded-full bg-background border-2 border-primary/20 shadow-sm px-6 py-2 transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
                     <span className="text-lg font-bold text-foreground">Testimonials</span>
                   </div>
@@ -219,7 +219,7 @@ export default async function Page() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
                   <div>
                     <h2 className="text-3xl font-bold">What people say</h2>
-                    <p className="text-muted-foreground">Kind words from the leaders and colleagues I&apos;ve worked with.</p>
+                    <p className="text-muted-foreground text-justify hyphens-auto">Kind words from the leaders and colleagues I&apos;ve worked with.</p>
                   </div>
                   <Link href="/recommend">
                     <button className="px-4 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
@@ -243,7 +243,7 @@ export default async function Page() {
                         <time className="text-xs text-muted-foreground">{a.date}</time>
                       </div>
                     </div>
-                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
+                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1 text-justify hyphens-auto">
                       {a.message}
                     </p>
                     <div className="flex items-center gap-3 pt-4 border-t border-border/60">
@@ -277,7 +277,7 @@ export default async function Page() {
                 <BlurFade key={rec.id} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
                   <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
                     <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors mb-2 shrink-0" fill="currentColor" />
-                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
+                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1 text-justify hyphens-auto">
                       {rec.content}
                     </p>
                     <div className="flex items-center gap-3 pt-4 border-t border-border/60">
@@ -330,7 +330,7 @@ export default async function Page() {
                   <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
                 </div>
                 <h2 className="text-3xl font-bold mb-4">What I&apos;m Building</h2>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify hyphens-auto">
                   Startups and AI products I am building from the ground up.
                 </p>
               </div>
@@ -368,7 +368,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Professional Experience</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-justify hyphens-auto">
                 I&apos;ve had the privilege of working with some amazing companies and teams.
               </p>
             </div>
@@ -405,7 +405,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Featured Projects</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-justify hyphens-auto">
                 I&apos;ve worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
               </p>
             </div>
@@ -433,7 +433,7 @@ export default async function Page() {
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="absolute inset-0 h-full w-full object-contain p-8 opacity-5 transition-all duration-300 group-hover:opacity-10"
+                        className="absolute inset-0 h-full w-full object-contain p-8 opacity-[0.03] sm:opacity-5 transition-all duration-300 group-hover:opacity-10"
                       />
                     ) : null
                   }
@@ -459,7 +459,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">My academic journey</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-justify hyphens-auto">
                 A strong foundation in engineering and management that drives my problem-solving approach.
               </p>
             </div>
@@ -494,7 +494,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">My technical arsenal</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-justify hyphens-auto">
                 I constantly learn and adapt to new technologies to build better products.
               </p>
             </div>
@@ -548,7 +548,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Leadership & Extracurriculars</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-justify hyphens-auto">
                 Positions of responsibility where I learned to lead and serve.
               </p>
             </div>
@@ -585,7 +585,7 @@ export default async function Page() {
                 <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Strategic Thinking</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-justify hyphens-auto">
                 I actively participate in national-level case competitions to sharpen my strategic thinking and problem-solving skills. Competing against top B-schools allows me to apply business acumen to real-world challenges.
               </p>
             </div>
@@ -624,7 +624,7 @@ export default async function Page() {
                   <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
                 </div>
                 <h2 className="text-3xl font-bold mb-4">Continuous Learning</h2>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify hyphens-auto">
                   Professional certifications and credentials.
                 </p>
               </div>

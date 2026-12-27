@@ -59,3 +59,8 @@ test-supabase.js
 # legacy git-based blog storage (migrated to Supabase; kept locally as a backup only)
 content/
 public/blog/images/
+
+# local screen recordings
+/*.MP4
+/*.mp4
+/*.mov
