@@ -51,8 +51,8 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
     return (
       <motion.div
         ref={ref}
-        onMouseMove={(e) => mousex.set(e.pageX)}
-        onMouseLeave={() => mousex.set(Infinity)}
+        onPointerMove={(e) => { if (e.pointerType === "mouse") mousex.set(e.pageX); }}
+        onPointerLeave={() => mousex.set(Infinity)}
         {...props}
         className={cn(dockVariants({ className }))}
       >
@@ -108,11 +108,11 @@ const DockIcon = ({
     <motion.div
       ref={ref}
       layout
-      style={{ width: showLabel ? "auto" : width }}
+      style={{ width: showLabel && typeof window !== "undefined" && window.innerWidth >= 640 ? "auto" : width }}
       className={cn(
         "flex aspect-square cursor-pointer items-center justify-center rounded-full",
         className,
-        showLabel && "aspect-auto px-4"
+        showLabel && "sm:aspect-auto sm:px-4"
       )}
       {...props}
     >

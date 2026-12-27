@@ -110,7 +110,7 @@ export interface ResumeData {
 export const DATA: ResumeData = {
   name: "Deepak Singh",
   initials: "DS",
-  url: "https://dillion.io",
+  url: "https://portfolio.getdeeepak04.workers.dev",
   location: "Mumbai, Maharashtra",
   locationLink: "https://www.google.com/maps/place/mumbai",
   description:
@@ -158,31 +158,21 @@ export const DATA: ResumeData = {
 
         navbar: true,
       },
-      X: {
-        name: "X",
-        url: "https://dub.sh/dillion-twitter",
-        icon: Icons.x,
-
-        navbar: false,
-      },
-      Reddit: {
-        name: "Reddit",
-        url: "https://www.reddit.com/",
-        icon: Icons.reddit,
-
-        navbar: false,
-      },
-      email: {
-        name: "Send Email",
-        url: "#",
-        icon: Icons.email,
-
-        navbar: false,
-      },
     },
   },
 
   work: [
+    {
+      company: "Ascent Business Consulting",
+      href: "https://www.ascentbusiness.com/",
+      badges: [],
+      location: "",
+      title: "",
+      logoUrl: "/ascent.png",
+      start: "Sep 2026",
+      end: "",
+      description: [],
+    },
     {
       company: "MAQ Software",
       href: "https://maqsoftware.com/",
@@ -191,7 +181,7 @@ export const DATA: ResumeData = {
       title: "AI PM",
       logoUrl: "/maq.png",
       start: "May 2026",
-      end: "Present",
+      end: "Aug 2026",
       description: [
         "Built and maintained **automated dashboards and BI reports for key product and revenue metrics** in Power BI - translating complex business and product questions into structured, actionable recommendations for Product, Sales, and Operations stakeholders, reducing insight TAT by **~35%** and accelerating product decision cycles by **~2 weeks**.",
         "Deployed an **AI-enabled product analytics automation platform** - scaling BI reporting output **5x without adding headcount**, compressing dashboard preparation from **4-6 hours to under 15 minutes** and saving **80+ analyst-hours** monthly.",

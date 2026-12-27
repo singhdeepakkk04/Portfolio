@@ -5,7 +5,8 @@ import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { DATA } from "@/data/resume";
+import { DATA as FALLBACK_DATA } from "@/data/resume";
+import { getPortfolioData } from "@/lib/sanity";
 import Link from "next/link";
 import React from "react";
 import Markdown from "@/components/markdown";
@@ -34,7 +35,7 @@ const SKILL_ICONS: Record<string, string> = {
   "Tableau": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tableau.svg",
   // Cloud & Engineering
   "Airflow": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg",
-  "AWS": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+  "AWS": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/amazonaws.svg",
   "Azure": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg",
   "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
   "Talend": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/talend.svg",
@@ -49,6 +50,7 @@ const SKILL_ICONS: Record<string, string> = {
 };
 
 export default async function Page() {
+  const DATA = await getPortfolioData().catch(() => FALLBACK_DATA);
   const adminClient = getServiceRoleClient();
   const { data: recommendations } = await adminClient
     .from("recommendations")
@@ -63,8 +65,8 @@ export default async function Page() {
         <div className="mx-auto w-full max-w-7xl space-y-8 flex flex-col justify-start relative">
           <div className="gap-10 flex flex-col md:flex-row items-center justify-center w-full">
             <div className="flex-col flex flex-1 space-y-6 md:text-left text-center items-center md:items-start">
-              <div className="flex items-center gap-5">
-                <span className="text-5xl font-bold tracking-tight sm:text-7xl xl:text-8xl/none">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-4 sm:gap-5">
+                <span className="text-4xl font-bold tracking-tight sm:text-7xl xl:text-8xl/none">
                   Hi, I&apos;m
                 </span>
                 <HyperText
@@ -72,10 +74,10 @@ export default async function Page() {
                   text={DATA.name.split(" ")[0].toUpperCase()}
                   duration={1200}
                 />
-                <Avatar className="size-20 border-2 border-primary/20 bg-background md:hidden shadow-lg">
+                <div className="order-first basis-full flex justify-center md:hidden"><Avatar className="size-28 border-2 border-primary/20 bg-background md:hidden shadow-lg">
                   <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
                   <AvatarFallback>{DATA.initials}</AvatarFallback>
-                </Avatar>
+                </Avatar></div>
               </div>
               <BlurFade delay={BLUR_FADE_DELAY}>
                 <div className="text-sm md:text-lg text-muted-foreground font-medium max-w-[650px] leading-relaxed text-center md:text-left">
@@ -89,7 +91,7 @@ export default async function Page() {
                   ))}
                 </div>
               </BlurFade>
-              <div className="flex flex-col md:flex-row gap-6 pt-4 pb-8">
+              <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-4 pb-8 w-full md:w-auto">
                 <ContactForm
                   trigger={
                     <ShimmerButton
@@ -130,7 +132,7 @@ export default async function Page() {
           </div>
         </div>
       </section>
-      <section id="about" className="px-8 md:px-12">
+      <section id="about" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl">
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
             <div className="flex items-center w-full mb-8">
@@ -142,7 +144,7 @@ export default async function Page() {
             </div>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans text-lg text-muted-foreground dark:prose-invert text-justify">
+            <div className="prose max-w-full text-pretty font-sans text-base sm:text-lg text-muted-foreground dark:prose-invert text-left sm:text-justify">
               <div className="not-prose flex flex-wrap items-center gap-x-1.5 mb-4 text-lg text-muted-foreground">
                 <span className="leading-tight">I am a</span>
                 <WordRotate
@@ -164,7 +166,7 @@ export default async function Page() {
         </div>
       </section>
       {DATA.startups.length > 0 && (
-        <section id="startups" className="px-8 md:px-12">
+        <section id="startups" className="px-5 sm:px-8 md:px-12">
           <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
             <BlurFade delay={BLUR_FADE_DELAY * 6.5}>
               <div className="space-y-2">
@@ -194,7 +196,7 @@ export default async function Page() {
                   subtitle={startup.title}
                   href={startup.href}
                   badges={startup.badges}
-                  period={`${startup.start} - ${startup.end ?? "Present"}`}
+                  period={`${startup.start} - ${startup.end || "Present"}`}
                   description={startup.description}
                 />
               </BlurFade>
@@ -202,7 +204,7 @@ export default async function Page() {
           </div>
         </section>
       )}
-      <section id="work" className="px-8 md:px-12">
+      <section id="work" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
             <div className="space-y-2">
@@ -232,14 +234,14 @@ export default async function Page() {
                 subtitle={work.title}
                 href={work.href}
                 badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
+                period={`${work.start} - ${work.end || "Present"}`}
                 description={work.description}
               />
             </BlurFade>
           ))}
         </div>
       </section>
-      <section id="projects" className="px-8 md:px-12">
+      <section id="projects" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <div className="space-y-2">
@@ -293,7 +295,7 @@ export default async function Page() {
           </BentoGrid>
         </div>
       </section>
-      <section id="education" className="px-8 md:px-12">
+      <section id="education" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
             <div className="space-y-2">
@@ -328,7 +330,7 @@ export default async function Page() {
           ))}
         </div>
       </section>
-      <section id="skills" className="px-8 md:px-12">
+      <section id="skills" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
             <div className="space-y-2">
@@ -382,7 +384,7 @@ export default async function Page() {
           </BlurFade>
         </div>
       </section>
-      <section id="leadership" className="px-8 md:px-12">
+      <section id="leadership" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 8.5}>
             <div className="space-y-2">
@@ -412,14 +414,14 @@ export default async function Page() {
                 subtitle={role.title}
                 href={role.href}
                 badges={role.badges}
-                period={`${role.start} - ${role.end ?? "Present"}`}
+                period={`${role.start} - ${role.end || "Present"}`}
                 description={role.description}
               />
             </BlurFade>
           ))}
         </div>
       </section>
-      <section id="competitions" className="px-8 md:px-12">
+      <section id="competitions" className="px-5 sm:px-8 md:px-12">
         <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
             <div className="space-y-2">
@@ -458,7 +460,7 @@ export default async function Page() {
         </div>
       </section>
       {DATA.certifications.length > 0 && (
-        <section id="certifications" className="px-8 md:px-12">
+        <section id="certifications" className="px-5 sm:px-8 md:px-12">
           <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
             <BlurFade delay={BLUR_FADE_DELAY * 8.2}>
               <div className="space-y-2">
@@ -485,11 +487,11 @@ export default async function Page() {
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-sm truncate" title={cert.title}>{cert.title}</h3>
+                      <h3 className="font-semibold text-sm sm:truncate" title={cert.title}>{cert.title}</h3>
                       <p className="text-xs text-muted-foreground">{cert.issuer}</p>
                     </div>
                     {cert.date && (
-                      <div className="text-xs text-muted-foreground ml-2 whitespace-nowrap">
+                      <div className="text-xs text-muted-foreground ml-2 sm:whitespace-nowrap shrink-0">
                         {cert.date}
                       </div>
                     )}
@@ -515,7 +517,7 @@ export default async function Page() {
         </section>
       )}
 
-        <section id="recommendations" className="px-8 md:px-12">
+        <section id="recommendations" className="px-5 sm:px-8 md:px-12">
           <div className="mx-auto w-full max-w-7xl">
             <BlurFade delay={BLUR_FADE_DELAY * 9}>
               <div className="flex flex-col gap-2">
@@ -532,7 +534,7 @@ export default async function Page() {
                     <p className="text-muted-foreground">Testimonials from people I&apos;ve worked with.</p>
                   </div>
                   <Link href="/recommend">
-                    <button className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
+                    <button className="px-4 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
                       Write a Recommendation
                     </button>
                   </Link>
@@ -586,14 +588,14 @@ export default async function Page() {
           </div>
         </section>
       <footer id="contact" className="w-full pt-12 pb-4 border-t bg-muted/40">
-        <div className="mx-auto w-full max-w-7xl px-8 md:px-12">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
             <div className="grid gap-10 lg:grid-cols-2">
               <div className="space-y-6">
-                <h2 className="text-5xl font-bold tracking-tight sm:text-6xl text-foreground pb-2 leading-tight">
+                <h2 className="text-4xl font-bold tracking-tight sm:text-6xl text-foreground pb-2 break-words leading-tight">
                   Let&apos;s build something together.
                 </h2>
-                <p className="max-w-[600px] text-muted-foreground text-xl">
+                <p className="max-w-[600px] text-muted-foreground text-base sm:text-xl">
                   I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
                 </p>
                 <Link href={`mailto:${DATA.contact.email}`} className="inline-block">
@@ -606,7 +608,7 @@ export default async function Page() {
               </div>
 
               <div className="flex flex-col justify-end space-y-8 lg:items-end">
-                <div className="flex gap-4">
+                <div className="flex gap-4 flex-wrap">
                   {Object.entries(DATA.contact.social)
                     .filter(([_, social]) => social.navbar)
                     .map(([name, social]) => (

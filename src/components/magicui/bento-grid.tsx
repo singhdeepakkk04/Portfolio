@@ -11,7 +11,7 @@ const BentoGrid = ({
     return (
         <div
             className={cn(
-                "grid w-full auto-rows-[22rem] grid-cols-3 gap-4",
+                "grid w-full auto-rows-[minmax(18rem,auto)] sm:auto-rows-[22rem] grid-cols-3 gap-4",
                 className,
             )}
         >
@@ -50,8 +50,8 @@ const BentoCard = ({
             )}
         >
             <div>{background}</div>
-            <div className="pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 group-hover:-translate-y-20">
-                <Icon className="h-12 w-12 origin-left transform-gpu text-neutral-700 transition-all duration-300 ease-in-out group-hover:scale-75" />
+            <div className="pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-5 sm:p-6 pb-20 sm:pb-6 transition-all duration-300 sm:group-hover:-translate-y-20">
+                <Icon className="h-12 w-12 origin-left transform-gpu text-neutral-700 transition-all duration-300 ease-in-out sm:group-hover:scale-75" />
                 <h3 className="text-xl font-semibold text-neutral-950 dark:text-neutral-50">
                     {name}
                 </h3>
@@ -60,7 +60,7 @@ const BentoCard = ({
 
             <div
                 className={cn(
-                    "pointer-events-none absolute bottom-0 flex w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100",
+                    "pointer-events-none absolute bottom-0 flex w-full sm:translate-y-10 transform-gpu flex-row items-center p-4 sm:opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100",
                 )}
             >
                 <a

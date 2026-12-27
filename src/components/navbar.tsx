@@ -27,12 +27,12 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-30 mx-auto mt-4 flex origin-top h-full max-h-14">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-30 mx-auto mt-3 sm:mt-4 flex origin-top h-full max-h-14 px-2">
       <div className="fixed top-0 inset-x-0 h-16 w-full bg-background to-transparent backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_bottom,black,transparent)] dark:bg-background"></div>
       <Dock
         className="z-50 pointer-events-auto relative mx-auto flex min-h-full h-full items-center px-1 bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset]"
@@ -49,7 +49,7 @@ export default function Navbar() {
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),
                     "size-12",
-                    isScrolled && "w-auto px-3"
+                    isScrolled && "sm:w-auto sm:px-3"
                   )}
                 >
                   <item.icon className="size-4" />
@@ -60,7 +60,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, width: "auto" }}
                         exit={{ opacity: 0, width: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="ml-2 overflow-hidden whitespace-nowrap"
+                        className="ml-2 overflow-hidden whitespace-nowrap hidden sm:inline"
                       >
                         {item.label}
                       </motion.span>
@@ -88,7 +88,7 @@ export default function Navbar() {
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "size-12",
-                      isScrolled && "w-auto px-3"
+                      isScrolled && "sm:w-auto sm:px-3"
                     )}
                   >
                     <social.icon className="size-4 shrink-0" />
@@ -99,7 +99,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, width: "auto" }}
                           exit={{ opacity: 0, width: 0 }}
                           transition={{ duration: 0.3, ease: "easeInOut" }}
-                          className="ml-2 overflow-hidden whitespace-nowrap"
+                          className="ml-2 overflow-hidden whitespace-nowrap hidden sm:inline"
                         >
                           {name}
                         </motion.span>

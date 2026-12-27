@@ -6,7 +6,7 @@ export default function MainLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="mx-auto w-full px-6 pt-24 sm:pt-32">
+        <div className="mx-auto w-full px-0 pt-20 sm:pt-32 overflow-x-hidden">
             {children}
             <Navbar />
         </div>

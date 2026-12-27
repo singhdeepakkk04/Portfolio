@@ -35,7 +35,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
             // SheetDB API URL
             const SHEETDB_URL = "https://sheetdb.io/api/v1/jt9js3n0kz85i";
 
-            await fetch(SHEETDB_URL, {
+            const res = await fetch(SHEETDB_URL, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -45,6 +45,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
                 }),
             });
 
+            if (!res.ok) throw new Error("Request failed");
             setIsSuccess(true);
             setTimeout(() => {
                 setIsOpen(false);
@@ -65,7 +66,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
 
             <AnimatePresence>
                 {isOpen && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+                    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center px-4 py-4 overflow-y-auto">
                         {/* Backdrop */}
                         <motion.div
                             initial={{ opacity: 0 }}
@@ -80,11 +81,12 @@ export function ContactForm({ trigger }: ContactFormProps) {
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-border/50 bg-background/80 p-8 shadow-2xl backdrop-blur-xl sm:p-12"
+                            className="relative my-auto w-full max-w-lg rounded-2xl border border-border/50 bg-background p-5 shadow-2xl sm:p-12"
                         >
                             <button
+                                aria-label="Close"
                                 onClick={() => setIsOpen(false)}
-                                className="absolute right-4 top-4 rounded-full bg-gray-100 p-2 text-gray-500 transition-all hover:bg-gray-200 hover:text-gray-900 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
+                                className="absolute right-4 top-4 rounded-full bg-gray-100 p-3 text-gray-500 transition-all hover:bg-gray-200 hover:text-gray-900 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
                             >
                                 <X size={20} />
                             </button>
@@ -123,7 +125,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
                                                 name="name"
                                                 id="name"
                                                 placeholder="Enter your Name"
-                                                className="w-full rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                                className="w-full rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                                             />
                                         </div>
 
@@ -137,7 +139,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
                                                 name="email"
                                                 id="email"
                                                 placeholder="Enter your Email"
-                                                className="w-full rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                                className="w-full rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                                             />
                                         </div>
 
@@ -148,13 +150,15 @@ export function ContactForm({ trigger }: ContactFormProps) {
                                             <input
                                                 required
                                                 type="tel"
+                                inputMode="numeric"
+                                autoComplete="tel-national"
                                                 name="phone"
                                                 id="phone"
                                                 pattern="[0-9]{10}"
                                                 maxLength={10}
                                                 placeholder="Enter 10-digit Mobile Number"
                                                 title="Please enter a valid 10-digit mobile number"
-                                                className="w-full rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                                className="w-full rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                                                 onInput={(e) => {
                                                     e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '').slice(0, 10);
                                                 }}
@@ -171,7 +175,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
                                                 id="message"
                                                 rows={4}
                                                 placeholder="Enter your Message"
-                                                className="w-full resize-none rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                                className="w-full resize-none rounded-lg border border-input/50 bg-secondary/50 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/50 transition-all focus:border-primary focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
                                             />
                                         </div>
 
