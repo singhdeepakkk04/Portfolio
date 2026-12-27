@@ -205,6 +205,118 @@ export default async function Page() {
           </BlurFade>
         </div>
       </section>
+      <section id="recommendations" className="px-5 sm:px-8 md:px-12">
+          <div className="mx-auto w-full max-w-7xl">
+            <BlurFade delay={BLUR_FADE_DELAY * 9}>
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-4">
+                  <div className="inline-flex items-center justify-center rounded-full bg-background border-2 border-primary/20 shadow-sm px-6 py-2 transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
+                    <span className="text-lg font-bold text-foreground">Recommendations</span>
+                  </div>
+                  <div className="ml-4 h-[2px] flex-1 bg-primary/20" />
+                  <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
+                </div>
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
+                  <div>
+                    <h2 className="text-3xl font-bold">What people say</h2>
+                    <p className="text-muted-foreground">Testimonials from people I&apos;ve worked with.</p>
+                  </div>
+                  <Link href="/recommend">
+                    <button className="px-4 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
+                      Write a Recommendation
+                    </button>
+                  </Link>
+                </div>
+              </div>
+            </BlurFade>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+              {DATA.appreciations.map((a, id) => (
+                <BlurFade key={a.authorName + a.date} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors shrink-0" fill="currentColor" />
+                      <div className="flex flex-col items-end gap-1">
+                        <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+                          {a.badge}
+                        </span>
+                        <time className="text-xs text-muted-foreground">{a.date}</time>
+                      </div>
+                    </div>
+                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
+                      {a.message}
+                    </p>
+                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
+                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
+                        {a.authorName.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        {a.linkedinUrl ? (
+                          <a
+                            href={a.linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-foreground hover:text-blue-500 hover:underline flex items-center gap-1 truncate"
+                          >
+                            {a.authorName}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-blue-500 shrink-0" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                          </a>
+                        ) : (
+                          <p className="font-semibold text-foreground truncate">{a.authorName}</p>
+                        )}
+                        {a.authorTitle && (
+                          <p className="text-xs text-muted-foreground truncate">{a.authorTitle}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </BlurFade>
+              ))}
+
+              {recommendations?.map((rec, id) => (
+                <BlurFade key={rec.id} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
+                    <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors mb-2 shrink-0" fill="currentColor" />
+                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
+                      {rec.content}
+                    </p>
+                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
+                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
+                        {rec.author_name?.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        {rec.linkedin_url ? (
+                          <a
+                            href={rec.linkedin_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-foreground hover:text-blue-500 hover:underline flex items-center gap-1 truncate"
+                          >
+                            {rec.author_name}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-blue-500 shrink-0"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                          </a>
+                        ) : (
+                          <p className="font-semibold text-foreground truncate">{rec.author_name}</p>
+                        )}
+                        <p className="text-xs text-muted-foreground truncate">
+                          {rec.author_title}
+                          {rec.author_company && ` at ${rec.author_company}`}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </BlurFade>
+              ))}
+
+              {!recommendations?.length && !DATA.appreciations.length && (
+                <div className="col-span-full flex flex-col items-center gap-3 p-10 text-center border rounded-xl bg-muted/20 text-muted-foreground border-dashed">
+                  <Quote className="size-8 text-muted-foreground/40" />
+                  No recommendations yet. Be the first to write one!
+                </div>
+              )}
+            </div>
+          </div>
+      </section>
       {DATA.startups.length > 0 && (
         <section id="startups" className="px-5 sm:px-8 md:px-12">
           <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
@@ -557,138 +669,6 @@ export default async function Page() {
         </section>
       )}
 
-      {DATA.appreciations.length > 0 && (
-        <section id="appreciation" className="px-5 sm:px-8 md:px-12">
-          <div className="mx-auto w-full max-w-7xl flex min-h-0 flex-col gap-y-3">
-            <BlurFade delay={BLUR_FADE_DELAY * 8.6}>
-              <div className="space-y-2">
-                <div className="flex items-center w-full mb-8">
-                  <div className="inline-flex items-center justify-center rounded-full bg-background border-2 border-primary/20 shadow-sm px-6 py-2 transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
-                    <span className="text-lg font-bold text-foreground">Appreciation</span>
-                  </div>
-                  <div className="ml-4 h-[2px] flex-1 bg-primary/20" />
-                  <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
-                </div>
-                <h2 className="text-3xl font-bold mb-4">Recognition at work</h2>
-                <p className="text-muted-foreground">
-                  Appreciation received from leadership and colleagues.
-                </p>
-              </div>
-            </BlurFade>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2">
-              {DATA.appreciations.map((a, id) => (
-                <BlurFade key={a.authorName + a.date} delay={BLUR_FADE_DELAY * 8.8 + id * 0.05}>
-                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-                        {a.badge}
-                      </span>
-                      <time className="text-xs text-muted-foreground">{a.date}</time>
-                    </div>
-                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
-                      {a.message}
-                    </p>
-                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
-                        {a.authorName.charAt(0).toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        {a.linkedinUrl ? (
-                          <a
-                            href={a.linkedinUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-foreground hover:text-blue-500 hover:underline flex items-center gap-1 truncate"
-                          >
-                            {a.authorName}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-blue-500 shrink-0" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                          </a>
-                        ) : (
-                          <p className="font-semibold text-foreground truncate">{a.authorName}</p>
-                        )}
-                        {a.authorTitle && (
-                          <p className="text-xs text-muted-foreground truncate">{a.authorTitle}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </BlurFade>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-        <section id="recommendations" className="px-5 sm:px-8 md:px-12">
-          <div className="mx-auto w-full max-w-7xl">
-            <BlurFade delay={BLUR_FADE_DELAY * 9}>
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-4">
-                  <div className="inline-flex items-center justify-center rounded-full bg-background border-2 border-primary/20 shadow-sm px-6 py-2 transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
-                    <span className="text-lg font-bold text-foreground">Recommendations</span>
-                  </div>
-                  <div className="ml-4 h-[2px] flex-1 bg-primary/20" />
-                  <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
-                </div>
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
-                  <div>
-                    <h2 className="text-3xl font-bold">What people say</h2>
-                    <p className="text-muted-foreground">Testimonials from people I&apos;ve worked with.</p>
-                  </div>
-                  <Link href="/recommend">
-                    <button className="px-4 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
-                      Write a Recommendation
-                    </button>
-                  </Link>
-                </div>
-              </div>
-            </BlurFade>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-              {recommendations?.map((rec, id) => (
-                <BlurFade key={rec.id} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
-                    <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors mb-2 shrink-0" fill="currentColor" />
-                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1">
-                      {rec.content}
-                    </p>
-                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
-                        {rec.author_name?.charAt(0).toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        {rec.linkedin_url ? (
-                          <a
-                            href={rec.linkedin_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-foreground hover:text-blue-500 hover:underline flex items-center gap-1 truncate"
-                          >
-                            {rec.author_name}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-blue-500 shrink-0"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                          </a>
-                        ) : (
-                          <p className="font-semibold text-foreground truncate">{rec.author_name}</p>
-                        )}
-                        <p className="text-xs text-muted-foreground truncate">
-                          {rec.author_title}
-                          {rec.author_company && ` at ${rec.author_company}`}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </BlurFade>
-              ))}
-
-              {!recommendations?.length && (
-                <div className="col-span-full flex flex-col items-center gap-3 p-10 text-center border rounded-xl bg-muted/20 text-muted-foreground border-dashed">
-                  <Quote className="size-8 text-muted-foreground/40" />
-                  No recommendations yet. Be the first to write one!
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
       <footer id="contact" className="w-full pt-12 pb-4 border-t bg-muted/40">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
