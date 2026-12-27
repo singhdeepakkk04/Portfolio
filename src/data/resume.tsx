@@ -179,7 +179,7 @@ export const DATA: ResumeData = {
       href: "https://www.ascentbusiness.com/",
       badges: [],
       location: "",
-      title: "",
+      title: "Techno-Functional Analyst",
       logoUrl: "/ascent.png",
       start: "Sep 2026",
       end: "",
