@@ -60,7 +60,7 @@ export function ContactForm({ trigger }: ContactFormProps) {
 
     return (
         <>
-            {cloneElement(trigger as React.ReactElement, {
+            {cloneElement(trigger as React.ReactElement<any>, {
                 onClick: () => setIsOpen(true),
             })}
 

@@ -108,7 +108,7 @@ export const ResumeCard = ({
                 <ul className="list-disc list-outside ml-4 mt-2">
                   {description.map((item, index) => (
                     <li key={index} className="mt-1">
-                      <Markdown components={{ p: React.Fragment }}>
+                      <Markdown components={{ p: ({ children }) => <>{children}</> }}>
                         {item}
                       </Markdown>
                     </li>
@@ -116,7 +116,7 @@ export const ResumeCard = ({
                 </ul>
               ) : (
                 <div className="mt-2 text-xs sm:text-sm">
-                  <Markdown components={{ p: React.Fragment }}>
+                  <Markdown components={{ p: ({ children }) => <>{children}</> }}>
                     {description as string}
                   </Markdown>
                 </div>

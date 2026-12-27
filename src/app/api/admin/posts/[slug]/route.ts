@@ -4,7 +4,7 @@ import { isValidSessionToken } from "@/lib/admin/auth";
 
 export async function GET(
     request: NextRequest,
-    { params }: { params: { slug: string } }
+    { params }: { params: Promise<{ slug: string }> }
 ) {
     const session = request.cookies.get("admin-session")?.value;
     if (!(await isValidSessionToken(session))) {
@@ -12,7 +12,7 @@ export async function GET(
     }
 
     try {
-        const post = await getPost(params.slug);
+        const post = await getPost((await params).slug);
 
         if (!post) {
             return NextResponse.json({ error: "Post not found" }, { status: 404 });
@@ -26,7 +26,7 @@ export async function GET(
 
 export async function PUT(
     request: NextRequest,
-    { params }: { params: { slug: string } }
+    { params }: { params: Promise<{ slug: string }> }
 ) {
     const session = request.cookies.get("admin-session")?.value;
     if (!(await isValidSessionToken(session))) {
@@ -37,7 +37,7 @@ export async function PUT(
         const body = await request.json();
         const { metadata, content } = body;
 
-        await updatePost(params.slug, metadata, content);
+        await updatePost((await params).slug, metadata, content);
 
         return NextResponse.json({ success: true });
     } catch (error) {
@@ -47,7 +47,7 @@ export async function PUT(
 
 export async function DELETE(
     request: NextRequest,
-    { params }: { params: { slug: string } }
+    { params }: { params: Promise<{ slug: string }> }
 ) {
     const session = request.cookies.get("admin-session")?.value;
     if (!(await isValidSessionToken(session))) {
@@ -55,7 +55,7 @@ export async function DELETE(
     }
 
     try {
-        await deletePost(params.slug);
+        await deletePost((await params).slug);
 
         return NextResponse.json({ success: true });
     } catch (error) {
