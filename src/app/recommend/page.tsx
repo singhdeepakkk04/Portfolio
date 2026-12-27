@@ -69,7 +69,7 @@ export default function RecommendPage() {
             <section id="recommendation-form">
                 <BlurFade delay={BLUR_FADE_DELAY}>
                     <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-4">
-                        Write a Recommendation
+                        Share a Testimonial
                     </h1>
                     <p className="text-muted-foreground mb-8">
                         Thank you for taking the time to share your experience working with me. I deeply appreciate your support and insights!
@@ -80,7 +80,7 @@ export default function RecommendPage() {
                     {status === "success" ? (
                         <div className="p-8 border rounded-xl bg-primary/10 text-center space-y-4">
                             <h2 className="text-xl font-semibold">Thank You! 🎉</h2>
-                            <p className="text-muted-foreground">Your recommendation has been submitted successfully.</p>
+                            <p className="text-muted-foreground">Your testimonial has been submitted successfully.</p>
                             <Button variant="outline" onClick={() => setStatus("idle")}>
                                 Write another
                             </Button>
@@ -146,7 +146,7 @@ export default function RecommendPage() {
                             </div>
                             <div className="space-y-2">
                                 <label htmlFor="content" className="text-sm font-medium leading-none">
-                                    Recommendation
+                                    Testimonial
                                 </label>
                                 <textarea
                                     id="content"
@@ -161,7 +161,7 @@ export default function RecommendPage() {
                                 <p className="text-sm text-red-500">Something went wrong. Please try again.</p>
                             )}
                             <Button type="submit" disabled={status === "submitting"} className="w-full">
-                                {status === "submitting" ? "Submitting..." : "Submit Recommendation"}
+                                {status === "submitting" ? "Submitting..." : "Submit Testimonial"}
                             </Button>
                         </form>
                     )}

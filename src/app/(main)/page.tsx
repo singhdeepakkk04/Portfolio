@@ -205,13 +205,13 @@ export default async function Page() {
           </BlurFade>
         </div>
       </section>
-      <section id="recommendations" className="px-5 sm:px-8 md:px-12">
+      <section id="testimonials" className="px-5 sm:px-8 md:px-12">
           <div className="mx-auto w-full max-w-7xl">
             <BlurFade delay={BLUR_FADE_DELAY * 9}>
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-4">
                   <div className="inline-flex items-center justify-center rounded-full bg-background border-2 border-primary/20 shadow-sm px-6 py-2 transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
-                    <span className="text-lg font-bold text-foreground">Recommendations</span>
+                    <span className="text-lg font-bold text-foreground">Testimonials</span>
                   </div>
                   <div className="ml-4 h-[2px] flex-1 bg-primary/20" />
                   <div className="size-3 rounded-full border-2 border-primary/20 bg-background" />
@@ -219,11 +219,11 @@ export default async function Page() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
                   <div>
                     <h2 className="text-3xl font-bold">What people say</h2>
-                    <p className="text-muted-foreground">Testimonials from people I&apos;ve worked with.</p>
+                    <p className="text-muted-foreground">Kind words from the leaders and colleagues I&apos;ve worked with.</p>
                   </div>
                   <Link href="/recommend">
                     <button className="px-4 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors">
-                      Write a Recommendation
+                      Share a Testimonial
                     </button>
                   </Link>
                 </div>
@@ -311,7 +311,7 @@ export default async function Page() {
               {!recommendations?.length && !DATA.appreciations.length && (
                 <div className="col-span-full flex flex-col items-center gap-3 p-10 text-center border rounded-xl bg-muted/20 text-muted-foreground border-dashed">
                   <Quote className="size-8 text-muted-foreground/40" />
-                  No recommendations yet. Be the first to write one!
+                  No testimonials yet. Be the first to share one!
                 </div>
               )}
             </div>
