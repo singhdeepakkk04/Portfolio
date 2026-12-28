@@ -13,7 +13,21 @@ import React from "react";
 import Markdown from "react-markdown";
 import WordRotate from "@/components/magicui/word-rotate";
 import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
-import { GlobeIcon, DownloadIcon, Quote } from "lucide-react";
+import {
+  GlobeIcon,
+  DownloadIcon,
+  Quote,
+  FlaskConical,
+  RefreshCw,
+  BriefcaseBusiness,
+  ChartLine,
+  PenTool,
+  Route,
+  Users,
+  Network,
+  Search,
+  type LucideIcon,
+} from "lucide-react";
 import RetroGrid from "@/components/magicui/retro-grid";
 import HyperText from "@/components/magicui/hyper-text";
 import ShimmerButton from "@/components/magicui/shimmer-button";
@@ -28,6 +42,20 @@ import { rethrowIfNextControlFlow } from "@/lib/next-errors";
 export const dynamic = "force-dynamic";
 
 const BLUR_FADE_DELAY = 0.04;
+
+// Concept skills have no brand logo, so they get a matching line icon instead.
+// (Currentcolor, so they follow the theme and the hover state automatically.)
+const SKILL_LUCIDE: Record<string, LucideIcon> = {
+  "A/B Testing": FlaskConical,
+  "Agile/Scrum": RefreshCw,
+  "Business Analysis": BriefcaseBusiness,
+  "Product Analytics": ChartLine,
+  "Product Design": PenTool,
+  "Roadmapping": Route,
+  "Stakeholder Management": Users,
+  "System Design": Network,
+  "User Research": Search,
+};
 
 const SKILL_ICONS: Record<string, string> = {
   // Data & Analytics
@@ -532,6 +560,12 @@ export default async function Page() {
                           key={skill}
                           className="group/chip inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2.5 py-1 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
                         >
+                          {!iconUrl && SKILL_LUCIDE[skill] && (
+                            (() => {
+                              const Icon = SKILL_LUCIDE[skill];
+                              return <Icon className="size-4 shrink-0" aria-hidden="true" />;
+                            })()
+                          )}
                           {iconUrl && (
                             <img
                               src={iconUrl}
