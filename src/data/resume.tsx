@@ -316,7 +316,7 @@ export const DATA: ResumeData = {
   projects: [
     {
       title: "RAGify",
-      href: "https://github.com/bdayceleb/raga",
+      href: "https://pypi.org/project/ez-ragify/",
       dates: "Jan 2026 - Mar 2026",
       active: true,
       description:

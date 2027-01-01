@@ -173,7 +173,7 @@ export default async function Page() {
                   );
                 })()}
               </BlurFade>
-              <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-4 pb-8 w-full md:w-auto">
+              <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-0 pb-3 w-full md:w-auto">
                 <ContactForm
                   trigger={
                     <ShimmerButton
