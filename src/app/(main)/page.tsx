@@ -1,7 +1,7 @@
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectShowcaseCard } from "@/components/project-showcase-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -12,9 +12,7 @@ import { cn } from "@/lib/utils";
 import React from "react";
 import Markdown from "react-markdown";
 import WordRotate from "@/components/magicui/word-rotate";
-import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
 import {
-  GlobeIcon,
   DownloadIcon,
   Quote,
   FlaskConical,
@@ -453,41 +451,25 @@ export default async function Page() {
               </p>
             </div>
           </BlurFade>
-          <BentoGrid className="mx-auto grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mx-auto mt-2 grid w-full grid-cols-1 gap-6 md:grid-cols-2">
             {DATA.projects.map((project: any, id) => (
               <BlurFade
                 key={project.title}
+                className="h-full"
                 delay={BLUR_FADE_DELAY * 12 + id * 0.05}
               >
-                <BentoCard
-                  name={project.title}
-                  className="h-full"
-                  background={
-                    project.video ? (
-                      <video
-                        src={project.video}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="absolute inset-0 h-full w-full object-cover opacity-10 transition-all duration-300 group-hover:opacity-20"
-                      />
-                    ) : project.image ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="absolute inset-0 h-full w-full object-contain p-8 opacity-[0.03] sm:opacity-5 transition-all duration-300 group-hover:opacity-10"
-                      />
-                    ) : null
-                  }
-                  Icon={GlobeIcon}
+                <ProjectShowcaseCard
+                  title={project.title}
                   description={project.description}
-                  href={project.href || "#"}
+                  dates={project.dates}
+                  technologies={project.technologies}
+                  href={project.href}
                   cta={project.links?.[0]?.type || "View Project"}
+                  image={project.image}
                 />
               </BlurFade>
             ))}
-          </BentoGrid>
+          </div>
         </div>
       </section>
       <section id="education" className="px-5 sm:px-8 md:px-12">
