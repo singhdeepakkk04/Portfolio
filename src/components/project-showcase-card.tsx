@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 interface Props {
   title: string;
@@ -7,15 +7,16 @@ interface Props {
   dates?: string;
   technologies?: readonly string[];
   href?: string;
+  /** Used as the accessible label of the link, e.g. "View Project" / "Website". */
   cta?: string;
-  /** Wide wordmark / cover image. Shown as a banner, never behind the text. */
   image?: string;
 }
 
 /**
- * Portfolio project card: banner -> title + dates -> description -> tech chips -> CTA.
- * Content flows top-down (no empty half-card), the CTA is always visible (works on
- * touch) and sits at the bottom so cards of different text length still line up.
+ * Portfolio project card: logo tile + title/dates -> description -> tech chips.
+ * The whole card is the link. A round arrow button fades in at the top-right corner on
+ * hover/focus (mouse devices); on touch devices it is always visible. It is positioned
+ * absolutely, so it reserves no space: no blank strip, no layout shift.
  */
 export function ProjectShowcaseCard({
   title,
@@ -28,7 +29,7 @@ export function ProjectShowcaseCard({
 }: Props) {
   const hasLink = !!href && href !== "#";
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-4">
           {image && (
@@ -36,7 +37,7 @@ export function ProjectShowcaseCard({
               <img src={image} alt={`${title} logo`} loading="lazy" className="h-full w-full object-cover" />
             </div>
           )}
-          <div className="min-w-0">
+          <div className={hasLink ? "min-w-0 pr-11" : "min-w-0"}>
             <h3 className="text-base font-semibold leading-snug tracking-tight sm:text-lg">{title}</h3>
             {dates && <p className="mt-0.5 text-xs font-medium text-muted-foreground">{dates}</p>}
           </div>
@@ -51,28 +52,34 @@ export function ProjectShowcaseCard({
             ))}
           </div>
         )}
-        {hasLink && (
-          <div className="mt-auto pt-4">
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={[
-                "inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground",
-                "transition-all duration-300 hover:bg-primary/90",
-                // Mouse devices: hidden until the card is hovered / focused. Touch devices have no
-                // hover, so there it stays visible.
-                "[@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0",
-                "[@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100",
-                "[@media(hover:hover)]:focus-visible:translate-y-0 [@media(hover:hover)]:focus-visible:opacity-100",
-              ].join(" ")}
-            >
-              {cta}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        )}
       </div>
+
+      {hasLink && (
+        <>
+          {/* whole-card link */}
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${cta}: ${title}`}
+            className="absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          />
+          {/* corner button: no reserved space; hover-only for mouse, always on for touch */}
+          <span
+            aria-hidden="true"
+            title={cta}
+            className={[
+              "pointer-events-none absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md",
+              "transition-all duration-300",
+              "[@media(hover:hover)]:scale-90 [@media(hover:hover)]:opacity-0",
+              "[@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100",
+              "[@media(hover:hover)]:group-focus-within:scale-100 [@media(hover:hover)]:group-focus-within:opacity-100",
+            ].join(" ")}
+          >
+            <ArrowUpRight className="size-5" />
+          </span>
+        </>
+      )}
     </article>
   );
 }
