@@ -55,7 +55,7 @@ const BentoCard = ({
                 <h3 className="text-xl font-semibold text-neutral-950 dark:text-neutral-50">
                     {name}
                 </h3>
-                <p className="max-w-lg text-neutral-900 dark:text-neutral-100 text-justify hyphens-auto">{description}</p>
+                <p className="max-w-lg text-neutral-900 dark:text-neutral-100 text-left sm:text-justify sm:hyphens-auto">{description}</p>
             </div>
 
             <div

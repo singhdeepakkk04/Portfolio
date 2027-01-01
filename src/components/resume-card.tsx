@@ -77,18 +77,20 @@ export const ResumeCard = ({
                     ))}
                   </span>
                 )}
-                <ChevronRightIcon
-                  className={cn(
-                    "size-4 translate-x-0 transform opacity-60 sm:opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
-                    isExpanded ? "rotate-90" : "rotate-0"
-                  )}
-                />
+                {description && (
+                  <ChevronRightIcon
+                    className={cn(
+                      "size-4 translate-x-0 transform opacity-60 sm:opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
+                      isExpanded ? "rotate-90" : "rotate-0"
+                    )}
+                  />
+                )}
               </h3>
-              <div className="text-xs sm:text-sm tabular-nums text-muted-foreground sm:text-right">
+              <div className="text-[13px] sm:text-sm tabular-nums text-muted-foreground sm:text-right">
                 {period}
               </div>
             </div>
-            {subtitle && <div className="font-sans text-xs">{subtitle}</div>}
+            {subtitle && <div className="font-sans text-[13px] sm:text-xs">{subtitle}</div>}
           </CardHeader>
           {description && (
             <motion.div
@@ -102,7 +104,7 @@ export const ResumeCard = ({
                 duration: 0.7,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-2 text-xs sm:text-sm text-justify hyphens-auto pr-1 sm:pr-8"
+              className="mt-2 text-xs sm:text-sm text-left sm:text-justify sm:hyphens-auto pr-1 sm:pr-8"
             >
               {Array.isArray(description) ? (
                 <ul className="list-disc list-outside ml-4 mt-2">
@@ -115,7 +117,7 @@ export const ResumeCard = ({
                   ))}
                 </ul>
               ) : (
-                <div className="mt-2 text-xs sm:text-sm text-justify hyphens-auto pr-1 sm:pr-8">
+                <div className="mt-2 text-xs sm:text-sm text-left sm:text-justify sm:hyphens-auto pr-1 sm:pr-8">
                   <Markdown components={{ p: ({ children }) => <>{children}</> }}>
                     {description as string}
                   </Markdown>
