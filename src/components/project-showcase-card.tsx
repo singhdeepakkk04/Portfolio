@@ -29,22 +29,21 @@ export function ProjectShowcaseCard({
   const hasLink = !!href && href !== "#";
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
-      {image && (
-        <div className="h-28 overflow-hidden border-b bg-white sm:h-32">
-          <img
-            src={image}
-            alt={`${title} logo`}
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center gap-4">
+          {image && (
+            <div className="h-14 w-24 shrink-0 overflow-hidden rounded-lg border bg-white sm:w-28">
+              <img src={image} alt={`${title} logo`} loading="lazy" className="h-full w-full object-cover" />
+            </div>
+          )}
+          <div className="min-w-0">
+            <h3 className="text-base font-semibold leading-snug tracking-tight sm:text-lg">{title}</h3>
+            {dates && <p className="mt-0.5 text-xs font-medium text-muted-foreground">{dates}</p>}
+          </div>
         </div>
-      )}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-lg font-semibold leading-snug tracking-tight sm:text-xl">{title}</h3>
-        {dates && <p className="mt-1 text-xs font-medium text-muted-foreground">{dates}</p>}
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
         {technologies && technologies.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {technologies.map((t) => (
               <Badge key={t} variant="secondary" className="px-2 py-0.5 text-[11px] font-medium">
                 {t}
@@ -53,7 +52,7 @@ export function ProjectShowcaseCard({
           </div>
         )}
         {hasLink && (
-          <div className="mt-auto pt-5">
+          <div className="mt-auto pt-4">
             <a
               href={href}
               target="_blank"

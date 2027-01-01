@@ -1,6 +1,7 @@
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
+import { MobileCarousel } from "@/components/mobile-carousel";
 import { ProjectShowcaseCard } from "@/components/project-showcase-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -271,9 +272,9 @@ export default async function Page() {
               </div>
             </BlurFade>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+            <MobileCarousel className="mt-6 md:grid md:grid-cols-2 md:gap-5">
               {DATA.appreciations.map((a, id) => (
-                <BlurFade key={a.authorName + a.date} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+                <BlurFade key={a.authorName + a.date} className="min-w-[88%] snap-center md:min-w-0" delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
                   <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors shrink-0" fill="currentColor" />
@@ -350,12 +351,12 @@ export default async function Page() {
               ))}
 
               {!recommendations?.length && !DATA.appreciations.length && (
-                <div className="col-span-full flex flex-col items-center gap-3 p-10 text-center border rounded-xl bg-muted/20 text-muted-foreground border-dashed">
+                <div className="w-full md:col-span-full flex flex-col items-center gap-3 p-10 text-center border rounded-xl bg-muted/20 text-muted-foreground border-dashed">
                   <Quote className="size-8 text-muted-foreground/40" />
                   No testimonials yet. Be the first to share one!
                 </div>
               )}
-            </div>
+            </MobileCarousel>
           </div>
       </section>
       {DATA.startups.length > 0 && (
