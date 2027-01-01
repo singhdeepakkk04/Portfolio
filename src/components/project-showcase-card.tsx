@@ -57,7 +57,15 @@ export function ProjectShowcaseCard({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              className={[
+                "inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground",
+                "transition-all duration-300 hover:bg-primary/90",
+                // Mouse devices: hidden until the card is hovered / focused. Touch devices have no
+                // hover, so there it stays visible.
+                "[@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0",
+                "[@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100",
+                "[@media(hover:hover)]:focus-visible:translate-y-0 [@media(hover:hover)]:focus-visible:opacity-100",
+              ].join(" ")}
             >
               {cta}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
