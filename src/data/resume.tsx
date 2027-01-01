@@ -481,7 +481,7 @@ export const DATA: ResumeData = {
       badge: "Thank You",
       date: "Dec 23, 2026",
       authorName: "Mayank Agarwal",
-      authorTitle: "Colleague",
+      authorTitle: "Business Analyst",
       authorCompany: "Ascent",
       linkedinUrl: "https://www.linkedin.com/in/mayank-agarwal-941273181/",
       message:
