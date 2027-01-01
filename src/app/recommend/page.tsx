@@ -72,7 +72,7 @@ export default function RecommendPage() {
                         Share a Testimonial
                     </h1>
                     <p className="text-muted-foreground mb-8">
-                        Thank you for taking the time to share your experience working with me. I deeply appreciate your support and insights!
+                        Thank you for taking the time to share your experience working with me. I deeply appreciate your support and insights! Your name, title, company and LinkedIn link (if you add them) are shown with your testimonial once I have approved it.
                     </p>
                 </BlurFade>
 

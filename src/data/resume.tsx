@@ -111,6 +111,7 @@ export interface ResumeData {
     message: string;
     authorName: string;
     authorTitle?: string;
+    authorCompany?: string;
     linkedinUrl?: string;
   }[];
 }

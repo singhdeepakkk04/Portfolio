@@ -33,7 +33,7 @@ const QUERY = `*[_id == "portfolio"][0]{
   projects[]{ title, href, dates, description, technologies, ctaLabel, "image": coalesce(image.asset->url, imageUrl) },
   hackathons[]{ title, dates, location, description, linkTitle, linkHref, ${img("logo", "logoUrl")} },
   certifications[]{ title, issuer, date, href, ${img("logo", "logoUrl")} },
-  appreciations[]{ badge, date, message, authorName, authorTitle, linkedinUrl }
+  appreciations[]{ badge, date, message, authorName, authorTitle, authorCompany, linkedinUrl }
 }`;
 
 const nz = <T,>(v: T | null | undefined) => (v === null || v === undefined ? undefined : v);

@@ -1,6 +1,7 @@
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
+import { TestimonialCard, formatTestimonialDate } from "@/components/testimonial-card";
 import { MobileCarousel } from "@/components/mobile-carousel";
 import { ProjectShowcaseCard } from "@/components/project-showcase-card";
 import { ResumeCard } from "@/components/resume-card";
@@ -91,6 +92,7 @@ type Recommendation = {
   author_title: string | null;
   author_company: string | null;
   linkedin_url: string | null;
+  created_at?: string | null;
 };
 
 // The recommendations section is a nice-to-have, not the point of the page.
@@ -275,78 +277,29 @@ export default async function Page() {
             <MobileCarousel className="mt-6 md:grid md:grid-cols-2 md:gap-5">
               {DATA.appreciations.map((a, id) => (
                 <BlurFade key={a.authorName + a.date} className="min-w-[88%] snap-center md:min-w-0" delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
-                    <div className="flex items-start justify-between gap-3 mb-2">
-                      <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors shrink-0" fill="currentColor" />
-                      <div className="flex flex-col items-end gap-1">
-                        <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-                          {a.badge}
-                        </span>
-                        <time className="text-xs text-muted-foreground">{a.date}</time>
-                      </div>
-                    </div>
-                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1 text-left sm:text-justify sm:hyphens-auto">
-                      {a.message}
-                    </p>
-                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
-                        {a.authorName.charAt(0).toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        {a.linkedinUrl ? (
-                          <a
-                            href={a.linkedinUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-foreground hover:text-blue-500 hover:underline flex items-center gap-1 truncate"
-                          >
-                            {a.authorName}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-blue-500 shrink-0" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                          </a>
-                        ) : (
-                          <p className="font-semibold text-foreground truncate">{a.authorName}</p>
-                        )}
-                        {a.authorTitle && (
-                          <p className="text-xs text-muted-foreground truncate">{a.authorTitle}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                  <TestimonialCard
+                    badge={a.badge}
+                    date={a.date}
+                    message={a.message}
+                    authorName={a.authorName}
+                    authorTitle={a.authorTitle}
+                    authorCompany={a.authorCompany}
+                    linkedinUrl={a.linkedinUrl}
+                  />
                 </BlurFade>
               ))}
 
               {recommendations?.map((rec, id) => (
-                <BlurFade key={rec.id} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <div className="group relative p-6 border rounded-xl bg-card/50 hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all flex flex-col h-full">
-                    <Quote className="size-8 text-primary/15 group-hover:text-primary/25 transition-colors mb-2 shrink-0" fill="currentColor" />
-                    <p className="text-sm leading-relaxed text-foreground/90 mb-6 flex-1 text-left sm:text-justify sm:hyphens-auto">
-                      {rec.content}
-                    </p>
-                    <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                      <div className="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary font-semibold text-sm shrink-0">
-                        {rec.author_name?.charAt(0).toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        {rec.linkedin_url ? (
-                          <a
-                            href={rec.linkedin_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-foreground hover:text-blue-500 hover:underline flex items-center gap-1 truncate"
-                          >
-                            {rec.author_name}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-blue-500 shrink-0"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                          </a>
-                        ) : (
-                          <p className="font-semibold text-foreground truncate">{rec.author_name}</p>
-                        )}
-                        <p className="text-xs text-muted-foreground truncate">
-                          {rec.author_title}
-                          {rec.author_company && ` at ${rec.author_company}`}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                <BlurFade key={rec.id} className="min-w-[88%] snap-center md:min-w-0" delay={BLUR_FADE_DELAY * 10 + (id + DATA.appreciations.length) * 0.05}>
+                  <TestimonialCard
+                    badge="Testimonial"
+                    date={formatTestimonialDate(rec.created_at)}
+                    message={rec.content}
+                    authorName={rec.author_name}
+                    authorTitle={rec.author_title}
+                    authorCompany={rec.author_company}
+                    linkedinUrl={rec.linkedin_url}
+                  />
                 </BlurFade>
               ))}
 
